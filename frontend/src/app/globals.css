@@ -1,0 +1,1430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================== LIGHT THEME (Default) ===================== */
+:root {
+  --primary: #4f46e5; /* Vibrant indigo as in screenshot buttons */
+  --primary-shadow-1: rgba(79, 70, 229, 0.1);
+  --primary-shadow-2: rgba(79, 70, 229, 0.2);
+  --secondary: #f1f5f9;
+  --bg-main: #f4f6fa; /* Clean cool gray/blueish background */
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-topbar: transparent;
+  --text-main: #4b5563; /* Slate-600 contrast text */
+  --text-heading: #0f172a; /* Slate-900 navy headings */
+  --text-muted: #64748b; /* Slate-500 caption text for accessibility */
+  --border: #eaeef4; /* Extremely soft light grey/blue border */
+  --border-light: #eaeef4;
+  --input-bg: #ffffff;
+  --input-border: #eaeef4;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 10px 20px -5px rgba(0, 0, 0, 0.02); /* Faint clean premium shadow */
+  --sidebar-shadow: 1px 0 0 0 var(--border); /* Clean flat right border line instead of heavy shadow */
+  --topbar-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.03);
+  --overlay-bg: rgba(15, 23, 42, 0.4);
+  /* Sidebar active item */
+  --sidebar-item-color: #4b5563;
+  --sidebar-item-hover-bg: #eff2fe; /* Light lavender-indigo active/hover state */
+  --sidebar-active-border: var(--primary);
+  /* Data table */
+  --table-header-bg: #f8fafc;
+  --table-header-color: #94a3b8;
+  --table-cell-color: #4b5563;
+  --table-row-border: #eaeef4;
+  --table-row-hover: #f1f5f9; /* Slate-100 for high-visibility hover in light mode */
+  /* KPI card */
+  --kpi-bg: #ffffff;
+  --kpi-border: #eaeef4;
+  --kpi-shadow-hover: 0 10px 25px rgba(15, 23, 42, 0.04);
+  /* Glass */
+  --glass-bg: #ffffff;
+  --glass-border: #eaeef4;
+  --glass-strong-bg: #ffffff;
+  --glass-strong-border: #eaeef4;
+}
+
+/* ===================== DARK THEME ===================== */
+.dark {
+  --primary: #2dce89; /* Green accent as in screenshot */
+  --primary-shadow-1: rgba(45, 206, 137, 0.3);
+  --primary-shadow-2: rgba(45, 206, 137, 0.4);
+  --secondary: #121212;
+  --bg-main: #000000; /* Pure black page background */
+  --bg-card: #121212; /* Very dark grey card background */
+  --bg-card-hover: #1e1e20;
+  --bg-sidebar: #050505; /* Deep black sidebar */
+  --bg-topbar: transparent;
+  --text-main: #b1c2d9;
+  --text-heading: #ffffff;
+  --text-muted: #8898aa;
+  --border: #222222; /* Dark border */
+  --border-light: #333333;
+  --input-bg: #121212;
+  --input-border: #333333;
+  --success: #2dce89;
+  --danger: #f5365c;
+  --warning: #fb6340;
+  --info: #11cdef;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  --sidebar-shadow: 1px 0 0 0 var(--border);
+  --topbar-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  --overlay-bg: rgba(0,0,0,0.85);
+  /* Sidebar active item */
+  --sidebar-item-color: #b1c2d9;
+  --sidebar-item-hover-bg: rgba(255,255,255,0.05);
+  --sidebar-active-border: var(--primary);
+  /* Data table */
+  --table-header-bg: #121212;
+  --table-header-color: #8898aa;
+  --table-cell-color: #b1c2d9;
+  --table-row-border: #333333;
+  --table-row-hover: #1e1e20;
+  /* KPI card */
+  --kpi-bg: #121212;
+  --kpi-border: #222222;
+  --kpi-shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.5);
+  /* Glass */
+  --glass-bg: #121212;
+  --glass-border: #222222;
+  --glass-strong-bg: #121212;
+  --glass-strong-border: #222222;
+}
+
+/* Force all role-based portals to use the green accent in dark mode */
+.dark .theme-student,
+.dark .theme-parent,
+.dark .theme-teacher,
+.dark .theme-headmaster,
+.dark .theme-beo,
+.dark .theme-deo,
+.dark .theme-commissioner,
+.dark .theme-minister,
+.dark .theme-superadmin {
+  --portal-color: #2dce89 !important;
+  --portal-light: rgba(45, 206, 137, 0.15) !important;
+}
+
+/* Force primary buttons in dark mode to display white text */
+.dark button.btn-primary,
+.dark a.btn-primary {
+  color: #ffffff !important;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-heading);
+}
+
+/* Landing page dark sections: headings inherit white color from parent inline styles */
+.govt-dark-section h1, .govt-dark-section h2, .govt-dark-section h3,
+.govt-dark-section h4, .govt-dark-section h5, .govt-dark-section h6,
+.govt-dark-section p, .govt-dark-section span:not([class]) {
+  color: inherit !important;
+}
+
+/* Hero bands on colored/gradient backgrounds — force all text to white */
+.hero-band, .hero-band * {
+  color: #ffffff !important;
+}
+.hero-band .text-white\/80 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.btn-primary {
+  background-color: var(--portal-color, var(--primary));
+  color: #ffffff !important;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  box-shadow: 0 4px 6px rgba(50,50,93,.11), 0 1px 3px rgba(0,0,0,.08);
+  transition: all 0.15s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 14px rgba(50,50,93,.1), 0 3px 6px rgba(0,0,0,.08);
+  filter: brightness(0.95);
+}
+
+.theme-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s;
+}
+
+
+
+/* ===================== GLASSMORPHISM ===================== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.glass-strong {
+  background: var(--glass-strong-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-strong-border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+/* ===================== GRADIENT TEXT ===================== */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-hero {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 40%, #60a5fa 70%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ===================== ANIMATED BACKGROUNDS ===================== */
+.gradient-bg {
+  background: linear-gradient(135deg, #0a0e1a 0%, #131835 30%, #0c1a2e 60%, #0a0e1a 100%);
+  position: relative;
+}
+
+.hero-gradient {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+              radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+  animation: nebulaDrift 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nebulaDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33%      { transform: translate(2%, -1%) rotate(1deg); }
+  66%      { transform: translate(-1%, 2%) rotate(-1deg); }
+}
+
+/* ===================== MESH / GRID OVERLAY ===================== */
+.mesh-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+/* ===================== FLOATING PARTICLES ===================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+  10%      { opacity: 1; }
+  90%      { opacity: 1; }
+  100%     { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float linear infinite;
+}
+
+/* ===================== KPI CARDS ===================== */
+.kpi-card {
+  background: var(--kpi-bg);
+  border: 1px solid var(--kpi-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, background 0.3s, border-color 0.3s;
+}
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--kpi-shadow-hover);
+}
+
+/* ===================== STAT CARDS (LANDING) ===================== */
+.stat-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.1), rgba(16, 185, 129, 0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+/* ===================== PORTAL CARDS (LANDING) ===================== */
+.portal-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.portal-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-accent, linear-gradient(90deg, #6366f1, #8b5cf6));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.portal-card:hover::after {
+  opacity: 1;
+}
+
+.portal-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(20, 28, 50, 0.9);
+}
+
+.portal-card .portal-icon-wrap {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.portal-card:hover .portal-icon-wrap {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.portal-card .portal-arrow {
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+
+.portal-card:hover .portal-arrow {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* ===================== FEATURE CARDS ===================== */
+.feature-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+/* ===================== NAVBAR ===================== */
+.landing-nav {
+  z-index: 100;
+  transition: all 0.3s;
+}
+
+
+/* ===================== MARQUEE ===================== */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ===================== SHIMMER / SHINE EFFECT ===================== */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ===================== GLOWING BORDER BUTTON ===================== */
+.btn-glow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  transition: all 0.3s;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-glow-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+.btn-glow-primary:hover {
+  box-shadow: 0 8px 40px rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-glow-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+}
+
+.btn-glow-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-glow-amber {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+}
+
+.btn-glow-amber:hover {
+  box-shadow: 0 8px 40px rgba(245, 158, 11, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ===================== SECTION DIVIDER ===================== */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* ===================== TESTIMONIAL CARD ===================== */
+.testimonial-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s;
+  flex-shrink: 0;
+  width: 380px;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(99, 102, 241, 0.2);
+  transform: translateY(-4px);
+}
+
+/* ===================== ANIMATED COUNTER ===================== */
+@keyframes countPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.count-animate {
+  animation: countPulse 0.4s ease;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 50; /* Ensure overlay works correctly on mobile */
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, border-color 0.3s;
+  box-shadow: var(--sidebar-shadow);
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  color: var(--sidebar-item-color);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  margin: 0.125rem 0.75rem;
+  transition: all 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: calc(100% - 1.5rem);
+  text-align: left;
+}
+.sidebar-item:hover {
+  color: var(--portal-color, var(--primary)) !important;
+  background-color: var(--sidebar-item-hover-bg);
+  transform: translateX(2px);
+}
+.sidebar-item.active {
+  color: var(--portal-color, var(--primary)) !important;
+  background-color: var(--sidebar-item-hover-bg);
+  font-weight: 600;
+  border-left: 3px solid var(--portal-color, var(--primary));
+  border-right: none;
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding-left: calc(1rem - 3px);
+}
+
+/* ===================== MAIN CONTENT ===================== */
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  padding: 0 !important; /* Managed via PortalLayout internally for standard edges */
+  background: var(--bg-main);
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1023px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 0 !important;
+  }
+}
+
+/* ===================== TOP NAVBAR ===================== */
+.topbar {
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border);
+  padding: 0.875rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: var(--topbar-shadow);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+@media (max-width: 1023px) {
+  .topbar {
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+/* ===================== PROGRESS BARS ===================== */
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  transition: width 0.8s ease;
+}
+
+/* ===================== TABLES ===================== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: transparent;
+}
+.data-table th {
+  background: var(--table-header-bg);
+  color: var(--table-header-color);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--table-row-border);
+  font-size: 0.8125rem;
+  color: var(--table-cell-color);
+  vertical-align: middle;
+}
+.data-table tr:hover td {
+  background: var(--table-row-hover);
+}
+
+/* ===================== BADGES ===================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-green  { background: rgba(45, 206, 137, 0.1); color: #2dce89; }
+.badge-yellow { background: rgba(251, 99, 64, 0.1); color: #fb6340; }
+.badge-red    { background: rgba(245, 54, 92, 0.1);  color: #f5365c; }
+.badge-blue   { background: rgba(17, 205, 239, 0.1); color: #11cdef; }
+
+/* ===================== AVATAR ===================== */
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1rem;
+}
+
+/* ===================== PULSE ANIMATION ===================== */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.85); opacity: 1; }
+  100% { transform: scale(1.4);  opacity: 0; }
+}
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 10px; height: 10px; border-radius: 50%; background: #10b981;
+}
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0; border-radius: 50%; background: #10b981;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+
+
+/* ===================== CHART BARS ===================== */
+.chart-bar {
+  display: flex; align-items: flex-end; gap: 4px; height: 80px;
+}
+.chart-bar-col {
+  flex: 1; border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, #6366f1, #8b5cf6);
+  transition: height 0.5s ease;
+  min-width: 8px;
+}
+
+/* ===================== PORTAL THEMES ===================== */
+.theme-student      { --portal-color: #5e72e4; --portal-light: rgba(94, 114, 228, 0.15); }
+.theme-parent       { --portal-color: #2dce89; --portal-light: rgba(45, 206, 137, 0.15); }
+.theme-teacher      { --portal-color: #fb6340; --portal-light: rgba(251, 99, 64, 0.15); }
+.theme-headmaster   { --portal-color: #11cdef; --portal-light: rgba(17, 205, 239, 0.15); }
+.theme-beo          { --portal-color: #8965e0; --portal-light: rgba(137, 101, 224, 0.15); }
+.theme-deo          { --portal-color: #f5365c; --portal-light: rgba(245, 54, 92, 0.15); }
+.theme-commissioner { --portal-color: #172b4d; --portal-light: rgba(23, 43, 77, 0.15); }
+.theme-minister     { --portal-color: #f5365c; --portal-light: rgba(245, 54, 92, 0.15); }
+.theme-superadmin   { --portal-color: #7c3aed; --portal-light: rgba(124, 58, 237, 0.15); }
+
+/* ===================== FOOTER GRADIENT ===================== */
+.footer-gradient {
+  background: linear-gradient(180deg, transparent, rgba(10, 14, 26, 0.95) 30%);
+}
+
+/* ===================== TYPING CURSOR ===================== */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: #818cf8;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+/* ===================== ORBIT ANIMATION ===================== */
+@keyframes orbit {
+  0%   { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+.orbit-item {
+  position: absolute;
+  animation: orbit 20s linear infinite;
+}
+
+/* ===================== GLOW RINGS ===================== */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+  50%      { box-shadow: 0 0 40px rgba(99, 102, 241, 0.4); }
+}
+
+.glow-ring {
+  border-radius: 50%;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+
+
+/* ===================== HOVER LIFT ===================== */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ===================== ARGON DYNAMIC OVERRIDES ===================== */
+
+/* Align content container properly on right side */
+.main-content {
+  margin-left: 260px !important;
+  padding: 0 !important; /* Edge-to-edge for premium glassmorphism topbar */
+}
+
+@media (max-width: 1023px) {
+  .main-content {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* Style cards inside panels (glass, theme-card) for light/dark mode */
+:root:not(.dark) .glass, 
+:root:not(.dark) .glass-strong,
+:root:not(.dark) .theme-card {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.dark .glass,
+.dark .glass-strong,
+.dark .theme-card {
+  background: var(--bg-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* Light theme overrides for dark-theme utilities globally */
+:root:not(.dark) .bg-slate-900,
+:root:not(.dark) .bg-slate-900\/90,
+:root:not(.dark) .bg-slate-900\/80,
+:root:not(.dark) .bg-slate-900\/70,
+:root:not(.dark) .bg-slate-900\/60,
+:root:not(.dark) .bg-slate-900\/50,
+:root:not(.dark) .bg-slate-900\/40,
+:root:not(.dark) .bg-slate-900\/30,
+:root:not(.dark) .bg-slate-900\/20,
+:root:not(.dark) .bg-slate-900\/10,
+:root:not(.dark) .bg-slate-850,
+:root:not(.dark) .bg-slate-800,
+:root:not(.dark) .bg-slate-800\/85,
+:root:not(.dark) .bg-slate-800\/80,
+:root:not(.dark) .bg-slate-800\/60,
+:root:not(.dark) .bg-slate-800\/50,
+:root:not(.dark) .bg-slate-800\/40,
+:root:not(.dark) .bg-slate-800\/30,
+:root:not(.dark) .bg-slate-950,
+:root:not(.dark) .bg-slate-950\/80,
+:root:not(.dark) .bg-slate-950\/50,
+:root:not(.dark) .bg-slate-950\/40,
+:root:not(.dark) .bg-slate-950\/30 {
+  background-color: #ffffff !important;
+}
+
+:root:not(.dark) .border-slate-800,
+:root:not(.dark) .border-slate-700,
+:root:not(.dark) .border-slate-700\/50,
+:root:not(.dark) .border-slate-700\/40,
+:root:not(.dark) .border-slate-700\/30,
+:root:not(.dark) .border-slate-600,
+:root:not(.dark) .border-slate-500,
+:root:not(.dark) .border-slate-500\/30,
+:root:not(.dark) .border-slate-500\/50 {
+  border-color: var(--border) !important;
+}
+
+:root:not(.dark) .hover\:border-slate-500:hover,
+:root:not(.dark) .hover\:border-slate-600:hover,
+:root:not(.dark) .hover\:border-slate-700:hover {
+  border-color: #cbd5e1 !important;
+}
+
+:root:not(.dark) .hover\:bg-slate-800\/85:hover,
+:root:not(.dark) .hover\:bg-slate-800\/80:hover,
+:root:not(.dark) .hover\:bg-slate-800\/50:hover,
+:root:not(.dark) .hover\:bg-slate-800:hover,
+:root:not(.dark) .hover\:bg-slate-900\/80:hover,
+:root:not(.dark) .hover\:bg-slate-900:hover,
+:root:not(.dark) [class*="hover:bg-slate-"]:hover {
+  background-color: #f1f5f9 !important;
+}
+
+:root:not(.dark) .main-content .bg-gradient-to-r:not(button):not(a) {
+  background: #ffffff !important;
+  border-color: var(--border) !important;
+}
+
+/* Light mode text readability corrections for hardcoded dark-theme selectors */
+:root:not(.dark) .theme-card .text-white:not(button):not(a):not(.btn-primary):not(.btn-glow),
+:root:not(.dark) .glass .text-white:not(button):not(a):not(.btn-primary):not(.btn-glow),
+:root:not(.dark) .glass-strong .text-white:not(button):not(a):not(.btn-primary):not(.btn-glow),
+:root:not(.dark) .kpi-card .text-white:not(button):not(a):not(.btn-primary):not(.btn-glow),
+:root:not(.dark) .theme-card h1,
+:root:not(.dark) .theme-card h2,
+:root:not(.dark) .theme-card h3,
+:root:not(.dark) .theme-card h4,
+:root:not(.dark) .glass h1,
+:root:not(.dark) .glass h2,
+:root:not(.dark) .glass h3,
+:root:not(.dark) .glass h4,
+:root:not(.dark) .glass-strong h1,
+:root:not(.dark) .glass-strong h2,
+:root:not(.dark) .glass-strong h3,
+:root:not(.dark) .glass-strong h4,
+:root:not(.dark) .main-content h1.text-white,
+:root:not(.dark) .main-content h2.text-white,
+:root:not(.dark) .main-content h3.text-white,
+:root:not(.dark) .main-content h4.text-white,
+:root:not(.dark) .main-content h5.text-white,
+:root:not(.dark) .main-content h6.text-white,
+:root:not(.dark) .main-content .text-white:not(.w-7):not(.w-8):not(.w-9):not(.w-10):not(.avatar):not(button):not(a):not(.badge):not(.btn-primary):not(.btn-glow) {
+  color: var(--text-heading) !important;
+}
+
+:root:not(.dark) .theme-card .text-slate-100,
+:root:not(.dark) .theme-card .text-slate-200,
+:root:not(.dark) .theme-card .text-slate-300,
+:root:not(.dark) .glass .text-slate-100,
+:root:not(.dark) .glass .text-slate-200,
+:root:not(.dark) .glass .text-slate-300,
+:root:not(.dark) .glass-strong .text-slate-100,
+:root:not(.dark) .glass-strong .text-slate-200,
+:root:not(.dark) .glass-strong .text-slate-300,
+:root:not(.dark) .main-content .text-slate-100,
+:root:not(.dark) .main-content .text-slate-200,
+:root:not(.dark) .main-content .text-slate-300 {
+  color: var(--text-main) !important;
+}
+
+:root:not(.dark) .theme-card .text-slate-400,
+:root:not(.dark) .theme-card .text-slate-500,
+:root:not(.dark) .theme-card .text-slate-600,
+:root:not(.dark) .glass .text-slate-400,
+:root:not(.dark) .glass .text-slate-500,
+:root:not(.dark) .glass .text-slate-600,
+:root:not(.dark) .glass-strong .text-slate-400,
+:root:not(.dark) .glass-strong .text-slate-500,
+:root:not(.dark) .glass-strong .text-slate-600,
+:root:not(.dark) .main-content .text-slate-400,
+:root:not(.dark) .main-content .text-slate-500,
+:root:not(.dark) .main-content .text-slate-600,
+:root:not(.dark) .main-content p.text-slate-400,
+:root:not(.dark) .main-content p.text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+:root:not(.dark) .text-purple-300,
+:root:not(.dark) .text-purple-400,
+:root:not(.dark) .text-purple-500 {
+  color: #7e22ce !important;
+}
+:root:not(.dark) .text-violet-400,
+:root:not(.dark) .text-violet-500 {
+  color: #6d28d9 !important;
+}
+
+/* Light mode specific status colors and tracks */
+:root:not(.dark) .text-emerald-400,
+:root:not(.dark) .text-emerald-500 {
+  color: #059669 !important;
+}
+:root:not(.dark) .bg-emerald-500\/20 {
+  background-color: #e8f7f0 !important;
+}
+:root:not(.dark) .text-blue-400,
+:root:not(.dark) .text-blue-500 {
+  color: #2563eb !important;
+}
+:root:not(.dark) .bg-blue-500\/20 {
+  background-color: #eff6ff !important;
+}
+:root:not(.dark) .bg-slate-800.text-slate-500 {
+  background-color: #f1f5f9 !important;
+  color: #64748b !important;
+  border: none !important;
+}
+:root:not(.dark) .text-amber-400,
+:root:not(.dark) .text-amber-500 {
+  color: #d97706 !important;
+}
+:root:not(.dark) .text-pink-400,
+:root:not(.dark) .text-pink-500 {
+  color: #db2777 !important;
+}
+:root:not(.dark) .text-cyan-400,
+:root:not(.dark) .text-cyan-500 {
+  color: #0891b2 !important;
+}
+:root:not(.dark) .text-red-400,
+:root:not(.dark) .text-red-500 {
+  color: #dc2626 !important;
+}
+:root:not(.dark) .bg-amber-500\/20 {
+  background-color: #fef3c7 !important;
+}
+:root:not(.dark) .bg-slate-800\/80 {
+  background-color: #f1f5f9 !important;
+}
+
+/* Style buttons without custom inline style to display as secondary grey-bordered buttons */
+:root:not(.dark) button.bg-slate-700:not([style]),
+:root:not(.dark) button.bg-slate-800:not([style]) {
+  background: #ffffff !important;
+  color: #4b5563 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+:root:not(.dark) button.bg-slate-700:not([style]):hover,
+:root:not(.dark) button.bg-slate-800:not([style]):hover {
+  background-color: #f8fafc !important;
+  color: #1f2937 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Overwrite search inputs on other pages */
+:root:not(.dark) input,
+:root:not(.dark) select,
+:root:not(.dark) textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #dee2e6 !important;
+  color: var(--text-heading) !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: #ffffff !important;
+}
+
+/* KPI Card Argon Enhancements */
+.kpi-card {
+  background: var(--bg-card);
+  border: 0 !important;
+  border-radius: 0.375rem !important;
+  padding: 1.25rem 1.5rem !important;
+  box-shadow: var(--card-shadow) !important;
+  display: flex;
+  flex-direction: column;
+}
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Transform emojis in KPI cards into nice circles */
+.kpi-card > div:first-child > span:first-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: var(--portal-light, rgba(94, 114, 228, 0.1)) !important;
+  font-size: 1.2rem !important;
+  box-shadow: 0 4px 6px rgba(50,50,93,.11), 0 1px 3px rgba(0,0,0,.08) !important;
+  color: var(--portal-color) !important;
+}
+
+/* Fix text heading colors of KPI card stats for light theme */
+:root:not(.dark) .kpi-card div.text-slate-500 {
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 1px !important;
+}
+
+/* Argon Topbar Layout Overrides - Floating Card is removed, replaced with a premium sticky glassmorphism topbar */
+.topbar {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6) !important;
+  border-radius: 0px !important; 
+  padding: 0.75rem 2rem !important;
+  margin: 0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.01), 0 1px 2px -1px rgba(0, 0, 0, 0.01) !important;
+  color: var(--text-main) !important;
+  width: 100% !important;
+}
+
+.dark .topbar {
+  background: rgba(10, 10, 10, 0.75) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.topbar button, 
+.topbar svg,
+.topbar span {
+  color: var(--text-main) !important;
+}
+
+.topbar h1 {
+  color: var(--text-heading) !important;
+}
+
+.topbar button:hover {
+  background-color: var(--sidebar-item-hover-bg) !important;
+  color: var(--portal-color, var(--primary)) !important;
+}
+
+.topbar input {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-heading) !important;
+}
+.topbar input::placeholder {
+  color: var(--text-muted) !important;
+}
+.topbar input:focus {
+  background-color: var(--bg-card) !important;
+  border-color: var(--primary) !important;
+  color: var(--text-heading) !important;
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    padding: 0.75rem 1rem !important;
+    border-radius: 0px !important;
+  }
+}
+
+/* Ensure notifications badge is properly styled */
+#portal-notifications-btn > span:last-child {
+  border-color: var(--portal-color, var(--primary)) !important;
+  color: #ffffff !important;
+}
+
+/* Light theme overrides for general layouts */
+:root:not(.dark) body {
+  background-color: #f4f6fa !important; /* Cool gray background */
+}
+:root:not(.dark) h1,
+:root:not(.dark) h2,
+:root:not(.dark) h3,
+:root:not(.dark) h4,
+:root:not(.dark) h5,
+:root:not(.dark) h6 {
+  color: #0f172a !important; /* Slate-900 navy headings */
+}
+:root:not(.dark) p,
+:root:not(.dark) span:not(.badge):not(.btn-primary) {
+  color: #4b5563; /* Slate-600 body text */
+}
+
+/* Hide colored top gradient banner in both light and dark themes */
+.main-content-header-bg {
+  display: none !important;
+}
+
+/* Scrollbar adjustment */
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.2) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.4) !important;
+}
+
+/* Force all primary/colored buttons and their nested spans to show white text color in both light and dark themes */
+.bg-\[var\(--primary\)\],
+.bg-primary,
+.btn-primary,
+button.bg-indigo-600,
+button.bg-indigo-500,
+button.bg-emerald-500,
+button.bg-emerald-600,
+button.bg-blue-500,
+button.bg-blue-600,
+button.bg-purple-600,
+button.bg-purple-500,
+button.bg-pink-600,
+button.bg-amber-500,
+button.bg-amber-600,
+button.bg-red-500,
+button.bg-red-600 {
+  color: #ffffff !important;
+}
+
+.bg-\[var\(--primary\)\] span,
+.bg-primary span,
+.btn-primary span,
+button.bg-indigo-600 span,
+button.bg-indigo-500 span,
+button.bg-emerald-500 span,
+button.bg-emerald-600 span,
+button.bg-blue-500 span,
+button.bg-blue-600 span,
+button.bg-purple-600 span,
+button.bg-purple-500 span,
+button.bg-pink-600 span,
+button.bg-amber-500 span,
+button.bg-amber-600 span,
+button.bg-red-500 span,
+button.bg-red-600 span {
+  color: #ffffff !important;
+}
+
+
+/* Specificity-beating overrides to make sure active pills/tabs with colored backgrounds have white text in light mode */
+:root:not(.dark) .theme-card .bg-\[var\(--primary\)\],
+:root:not(.dark) .theme-card .bg-\[var\(--portal-color\)\],
+:root:not(.dark) .theme-card .bg-primary,
+:root:not(.dark) .theme-card .bg-indigo-500,
+:root:not(.dark) .theme-card .bg-indigo-600,
+:root:not(.dark) .theme-card .bg-emerald-500,
+:root:not(.dark) .theme-card .bg-emerald-600,
+:root:not(.dark) .theme-card .bg-blue-500,
+:root:not(.dark) .theme-card .bg-blue-600,
+:root:not(.dark) .theme-card .bg-purple-500,
+:root:not(.dark) .theme-card .bg-purple-600,
+:root:not(.dark) .theme-card .bg-pink-500,
+:root:not(.dark) .theme-card .bg-pink-600,
+:root:not(.dark) .theme-card .bg-amber-500,
+:root:not(.dark) .theme-card .bg-amber-600,
+:root:not(.dark) .theme-card .bg-red-500,
+:root:not(.dark) .theme-card .bg-red-600,
+:root:not(.dark) .theme-card .bg-cyan-500,
+:root:not(.dark) .theme-card .bg-cyan-600,
+:root:not(.dark) .glass .bg-\[var\(--primary\)\],
+:root:not(.dark) .glass .bg-\[var\(--portal-color\)\],
+:root:not(.dark) .glass .bg-primary,
+:root:not(.dark) .glass .bg-indigo-500,
+:root:not(.dark) .glass .bg-indigo-600,
+:root:not(.dark) .glass .bg-emerald-500,
+:root:not(.dark) .glass .bg-emerald-600,
+:root:not(.dark) .glass .bg-blue-500,
+:root:not(.dark) .glass .bg-blue-600,
+:root:not(.dark) .glass .bg-purple-500,
+:root:not(.dark) .glass .bg-purple-600,
+:root:not(.dark) .glass .bg-pink-500,
+:root:not(.dark) .glass .bg-pink-600,
+:root:not(.dark) .glass .bg-amber-500,
+:root:not(.dark) .glass .bg-amber-600,
+:root:not(.dark) .glass .bg-red-500,
+:root:not(.dark) .glass .bg-red-600,
+:root:not(.dark) .glass .bg-cyan-500,
+:root:not(.dark) .glass .bg-cyan-600,
+:root:not(.dark) .glass-strong .bg-\[var\(--primary\)\],
+:root:not(.dark) .glass-strong .bg-\[var\(--portal-color\)\],
+:root:not(.dark) .glass-strong .bg-primary,
+:root:not(.dark) .glass-strong .bg-indigo-500,
+:root:not(.dark) .glass-strong .bg-indigo-600,
+:root:not(.dark) .glass-strong .bg-emerald-500,
+:root:not(.dark) .glass-strong .bg-emerald-600,
+:root:not(.dark) .glass-strong .bg-blue-500,
+:root:not(.dark) .glass-strong .bg-blue-600,
+:root:not(.dark) .glass-strong .bg-purple-500,
+:root:not(.dark) .glass-strong .bg-purple-600,
+:root:not(.dark) .glass-strong .bg-pink-500,
+:root:not(.dark) .glass-strong .bg-pink-600,
+:root:not(.dark) .glass-strong .bg-amber-500,
+:root:not(.dark) .glass-strong .bg-amber-600,
+:root:not(.dark) .glass-strong .bg-red-500,
+:root:not(.dark) .glass-strong .bg-red-600,
+:root:not(.dark) .glass-strong .bg-cyan-500,
+:root:not(.dark) .glass-strong .bg-cyan-600,
+:root:not(.dark) .kpi-card .bg-\[var\(--primary\)\],
+:root:not(.dark) .kpi-card .bg-\[var\(--portal-color\)\],
+:root:not(.dark) .kpi-card .bg-primary,
+:root:not(.dark) .kpi-card .bg-indigo-500,
+:root:not(.dark) .kpi-card .bg-indigo-600,
+:root:not(.dark) .kpi-card .bg-emerald-500,
+:root:not(.dark) .kpi-card .bg-emerald-600,
+:root:not(.dark) .kpi-card .bg-blue-500,
+:root:not(.dark) .kpi-card .bg-blue-600,
+:root:not(.dark) .kpi-card .bg-purple-500,
+:root:not(.dark) .kpi-card .bg-purple-600,
+:root:not(.dark) .kpi-card .bg-pink-500,
+:root:not(.dark) .kpi-card .bg-pink-600,
+:root:not(.dark) .kpi-card .bg-amber-500,
+:root:not(.dark) .kpi-card .bg-amber-600,
+:root:not(.dark) .kpi-card .bg-red-500,
+:root:not(.dark) .kpi-card .bg-red-600,
+:root:not(.dark) .kpi-card .bg-cyan-500,
+:root:not(.dark) .kpi-card .bg-cyan-600 {
+  color: #ffffff !important;
+}
+
+/* Also for spans inside those classes */
+:root:not(.dark) .theme-card .bg-\[var\(--primary\)\] span,
+:root:not(.dark) .theme-card .bg-\[var\(--portal-color\)\] span,
+:root:not(.dark) .theme-card .bg-primary span,
+:root:not(.dark) .theme-card .bg-indigo-500 span,
+:root:not(.dark) .theme-card .bg-indigo-600 span,
+:root:not(.dark) .theme-card .bg-emerald-500 span,
+:root:not(.dark) .theme-card .bg-emerald-600 span,
+:root:not(.dark) .theme-card .bg-blue-500 span,
+:root:not(.dark) .theme-card .bg-blue-600 span,
+:root:not(.dark) .theme-card .bg-purple-500 span,
+:root:not(.dark) .theme-card .bg-purple-600 span,
+:root:not(.dark) .theme-card .bg-pink-500 span,
+:root:not(.dark) .theme-card .bg-pink-600 span,
+:root:not(.dark) .theme-card .bg-amber-500 span,
+:root:not(.dark) .theme-card .bg-amber-600 span,
+:root:not(.dark) .theme-card .bg-red-500 span,
+:root:not(.dark) .theme-card .bg-red-600 span,
+:root:not(.dark) .theme-card .bg-cyan-500 span,
+:root:not(.dark) .theme-card .bg-cyan-600 span,
+:root:not(.dark) .glass .bg-\[var\(--primary\)\] span,
+:root:not(.dark) .glass .bg-\[var\(--portal-color\)\] span,
+:root:not(.dark) .glass .bg-primary span,
+:root:not(.dark) .glass .bg-indigo-500 span,
+:root:not(.dark) .glass .bg-indigo-600 span,
+:root:not(.dark) .glass .bg-emerald-500 span,
+:root:not(.dark) .glass .bg-emerald-600 span,
+:root:not(.dark) .glass .bg-blue-500 span,
+:root:not(.dark) .glass .bg-blue-600 span,
+:root:not(.dark) .glass .bg-purple-500 span,
+:root:not(.dark) .glass .bg-purple-600 span,
+:root:not(.dark) .glass .bg-pink-500 span,
+:root:not(.dark) .glass .bg-pink-600 span,
+:root:not(.dark) .glass .bg-amber-500 span,
+:root:not(.dark) .glass .bg-amber-600 span,
+:root:not(.dark) .glass .bg-red-500 span,
+:root:not(.dark) .glass .bg-red-600 span,
+:root:not(.dark) .glass .bg-cyan-500 span,
+:root:not(.dark) .glass .bg-cyan-600 span,
+:root:not(.dark) .glass-strong .bg-\[var\(--primary\)\] span,
+:root:not(.dark) .glass-strong .bg-\[var\(--portal-color\)\] span,
+:root:not(.dark) .glass-strong .bg-primary span,
+:root:not(.dark) .glass-strong .bg-indigo-500 span,
+:root:not(.dark) .glass-strong .bg-indigo-600 span,
+:root:not(.dark) .glass-strong .bg-emerald-500 span,
+:root:not(.dark) .glass-strong .bg-emerald-600 span,
+:root:not(.dark) .glass-strong .bg-blue-500 span,
+:root:not(.dark) .glass-strong .bg-blue-600 span,
+:root:not(.dark) .glass-strong .bg-purple-500 span,
+:root:not(.dark) .glass-strong .bg-purple-600 span,
+:root:not(.dark) .glass-strong .bg-pink-500 span,
+:root:not(.dark) .glass-strong .bg-pink-600 span,
+:root:not(.dark) .glass-strong .bg-amber-500 span,
+:root:not(.dark) .glass-strong .bg-amber-600 span,
+:root:not(.dark) .glass-strong .bg-red-500 span,
+:root:not(.dark) .glass-strong .bg-red-600 span,
+:root:not(.dark) .glass-strong .bg-cyan-500 span,
+:root:not(.dark) .glass-strong .bg-cyan-600 span {
+  color: #ffffff !important;
+}
+
+/* Prevent landing page header capsules and items from turning white/light in light mode */
+.landing-nav .bg-slate-800\/50,
+:root:not(.dark) .landing-nav .bg-slate-800\/50 {
+  background-color: rgba(30, 41, 59, 0.5) !important;
+}
+.landing-nav .bg-slate-900\/60,
+:root:not(.dark) .landing-nav .bg-slate-900\/60 {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+}
+.landing-nav .border-slate-700\/50,
+:root:not(.dark) .landing-nav .border-slate-700\/50 {
+  border-color: rgba(51, 65, 85, 0.5) !important;
+}
+.landing-nav .border-slate-800,
+:root:not(.dark) .landing-nav .border-slate-800 {
+  border-color: rgba(30, 41, 59, 1) !important;
+}
+.landing-nav .text-white,
+:root:not(.dark) .landing-nav .text-white {
+  color: #ffffff !important;
+}
+
+/* Ensure text color utility classes take precedence in Light Mode over general element overrides (excluding form controls) */
+:root:not(.dark) .text-white:not(input):not(select):not(textarea),
+:root:not(.dark) .text-white:not(input):not(select):not(textarea) > span:not([class*="text-"]) {
+  color: #ffffff !important;
+}
+:root:not(.dark) .text-slate-400:not(input):not(select):not(textarea) {
+  color: #94a3b8 !important;
+}
+:root:not(.dark) .text-slate-300:not(input):not(select):not(textarea) {
+  color: #cbd5e1 !important;
+}
+:root:not(.dark) .text-slate-200:not(input):not(select):not(textarea) {
+  color: #e2e8f0 !important;
+}
+:root:not(.dark) .text-slate-100:not(input):not(select):not(textarea) {
+  color: #f1f5f9 !important;
+}
+
+/* Shaking animation for login error feedback */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shake 0.2s ease-in-out 0s 2;
+}
+
+/* Custom helper to force white text on hover for action buttons in light/dark mode */
+.hover-text-white-force:hover:not(:disabled) {
+  color: #ffffff !important;
+}
